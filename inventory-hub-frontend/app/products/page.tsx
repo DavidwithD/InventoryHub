@@ -6,7 +6,7 @@ import { Box, Button, Alert, Snackbar } from '@mui/material';
 import { Add as AddIcon } from '@mui/icons-material';
 import { Product } from '@/types';
 import { useProducts } from './hooks/useProducts';
-import { useCategories } from './hooks/useCategories';
+import { useCategories } from '@/lib/hooks/useCategories';
 import ProductsTable from './components/ProductsTable';
 import ProductDialog from './components/ProductDialog';
 import ProductsCardList from './components/ProductsCardList';

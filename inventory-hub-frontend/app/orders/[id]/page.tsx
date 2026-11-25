@@ -7,7 +7,7 @@ import { Alert, Box, Button, Paper, Typography } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Order, OrderDetail } from '@/types';
 import { useInventory } from '@/app/inventory/hooks/useInventory';
-import { useCategories } from '@/app/categories/hooks/useCategories';
+import { useCategories } from '@/lib/hooks/useCategories';
 import { useOrders } from '../hooks/useOrders';
 import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import { leaveTo, useLeaveGuard } from '@/lib/leaveGuard';

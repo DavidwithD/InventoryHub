@@ -23,7 +23,7 @@ import {
 import { Search as SearchIcon } from '@mui/icons-material';
 import { useRouter } from 'next/navigation';
 import { useInventory } from './hooks/useInventory';
-import { useCategories } from '../products/hooks/useCategories';
+import { useCategories } from '@/lib/hooks/useCategories';
 import InventoryTable, { SortField } from './components/InventoryTable';
 import FactorAdjustDialog from './components/FactorAdjustDialog';
 import ImpactConfirmDialog from './components/ImpactConfirmDialog';

@@ -46,7 +46,7 @@ vi.mock('@/app/orders/hooks/useOrders', () => ({
 vi.mock('@/app/inventory/hooks/useInventory', () => ({
   useInventory: () => ({ inventories, loadAllInventories }),
 }));
-vi.mock('@/app/categories/hooks/useCategories', () => ({
+vi.mock('@/lib/hooks/useCategories', () => ({
   useCategories: () => ({ categories: [], loadCategories }),
 }));
 

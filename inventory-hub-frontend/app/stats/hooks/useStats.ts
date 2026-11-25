@@ -169,7 +169,7 @@ export function useStats() {
     try {
       await fn();
     } catch {
-      setError('Failed to load stats');
+      setError('加载统计数据失败');
     } finally {
       setLoading(false);
     }

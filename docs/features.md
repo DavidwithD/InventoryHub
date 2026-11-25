@@ -56,7 +56,8 @@ The inventory page displays all inventory items with:
 - Product name and category
 - Purchase information
 - Cost per unit
-- 批次库存: the units left in this batch. Click it to change the conversion factor.
+- 批次库存: the units left in this batch.
+- 操作: click 调整换算 to change the conversion factor.
 - 商品库存: the units left in all batches of the product. It is orange below 5 units and shows 缺货 at 0.
 - Reference status (used in orders)
 
@@ -91,6 +92,8 @@ When creating inventory, you specify:
 The inventory table shows JPY prices with 円 and CNY prices with 元.
 
 ### Purchase Import (采购导入)
+
+The page selects the supplier you chose on your last visit.
 
 The page converts each CNY price to a JPY unit price with the current CNY → JPY rate. The rate shows at the top of the page.
 

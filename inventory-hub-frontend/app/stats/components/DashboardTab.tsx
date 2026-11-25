@@ -487,7 +487,7 @@ export default function DashboardTab({ onNavigateToProduct }: Props) {
             }}
           >
             <Typography variant="body2" color="text.secondary">
-              No data for this period
+              该时间段暂无数据
             </Typography>
           </Box>
         ) : (

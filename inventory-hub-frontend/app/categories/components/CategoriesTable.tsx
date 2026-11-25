@@ -84,10 +84,10 @@ export default function CategoriesTable({ categories, loading, onEdit, onDelete 
                 <TableCell>{new Date(category.createdAt).toLocaleString('zh-CN')}</TableCell>
                 <TableCell>{new Date(category.updatedAt).toLocaleString('zh-CN')}</TableCell>
                 <TableCell align="right">
-                  <IconButton size="small" color="primary" aria-label="编辑" onClick={() => onEdit(category)}>
+                  <IconButton size="small" color="primary" aria-label={`编辑 ${category.name}`} onClick={() => onEdit(category)}>
                     <EditIcon />
                   </IconButton>
-                  <IconButton size="small" color="error" aria-label="删除" onClick={() => openConfirm(category)}>
+                  <IconButton size="small" color="error" aria-label={`删除 ${category.name}`} onClick={() => openConfirm(category)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
@@ -100,7 +100,7 @@ export default function CategoriesTable({ categories, loading, onEdit, onDelete 
       <Dialog open={confirmOpen} onClose={closeConfirm}>
         <DialogTitle>确认删除</DialogTitle>
         <DialogContent>
-          确定要删除分类 "{target?.name}" 吗？
+          确定要删除分类“{target?.name}”吗？
         </DialogContent>
         <DialogActions>
           <Button onClick={closeConfirm}>取消</Button>

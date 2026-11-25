@@ -5,7 +5,7 @@ import { apiErrorMessage } from '@/lib/apiErrorMessage';
 import CategoriesTable from './components/CategoriesTable';
 import CategoriesToolbar from './components/CategoriesToolbar';
 import CategoryDialog from './components/CategoryDialog';
-import { useCategories } from './hooks/useCategories';
+import { useCategories } from '@/lib/hooks/useCategories';
 import { Category } from '@/types';
 import { Alert, Snackbar } from '@mui/material';
 
