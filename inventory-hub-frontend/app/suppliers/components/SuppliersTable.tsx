@@ -57,6 +57,7 @@ export default function SuppliersTable({ suppliers, loading, onEdit, onDelete }:
                   <IconButton
                     size="small"
                     color="primary"
+                    aria-label={`编辑 ${supplier.name}`}
                     onClick={() => onEdit(supplier)}
                   >
                     <EditIcon />
@@ -64,6 +65,7 @@ export default function SuppliersTable({ suppliers, loading, onEdit, onDelete }:
                   <IconButton
                     size="small"
                     color="error"
+                    aria-label={`删除 ${supplier.name}`}
                     onClick={() => onDelete(supplier)}
                   >
                     <DeleteIcon />

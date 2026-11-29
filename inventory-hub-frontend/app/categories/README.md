@@ -9,8 +9,7 @@
   - `CategoriesToolbar.tsx` — 工具栏/新增按钮。
   - `CategoriesTable.tsx` — 表格与删除确认（只负责渲染和触发事件回调）。
   - `CategoryDialog.tsx` — 新增/编辑对话框（管理自身表单状态与本地校验）。
-- `hooks/`
-  - `useCategories.ts` — 提供 `loadCategories`、`createCategory`、`updateCategory`、`deleteCategory`，并负责刷新列表。
+- 数据 hook 在 `lib/hooks/useCategories.ts`。商品、库存、导入和订单页面也使用它。
 
 已完成的重构要点
 - `app/categories/page.tsx` 已改为容器组件：负责组合 hooks 与 components，管理页面级 snackbar 与对话框开启/关闭。

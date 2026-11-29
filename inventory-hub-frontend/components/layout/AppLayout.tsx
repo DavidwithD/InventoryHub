@@ -44,7 +44,7 @@ const menuItems: MenuItem[] = [
   { title: '商品管理', path: '/products', icon: <CategoryIcon /> },
   { title: '库存管理', path: '/inventory', icon: <InventoryIcon /> },
   { title: '分类管理', path: '/categories', icon: <LabelIcon /> },
-  { title: '渠道管理', path: '/suppliers', icon: <StoreIcon /> },
+  { title: '供应商管理', path: '/suppliers', icon: <StoreIcon /> },
 ];
 
 interface AppLayoutProps {
@@ -154,14 +154,14 @@ export default function AppLayout({ children }: AppLayoutProps) {
         <Toolbar>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
+            aria-label="打开菜单"
             edge="start"
             onClick={handleDrawerToggle}
             sx={{ mr: 2 }}
           >
             <MenuIcon />
           </IconButton>
-          <IconButton color="inherit" onClick={handleLogoClick} sx={{ mr: 2 }}>
+          <IconButton color="inherit" aria-label="主页" onClick={handleLogoClick} sx={{ mr: 2 }}>
             <HomeIcon />
           </IconButton>
           <Typography

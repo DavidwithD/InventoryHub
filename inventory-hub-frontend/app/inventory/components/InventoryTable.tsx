@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  Button,
   Chip,
   Paper,
   Table,
@@ -10,7 +11,6 @@ import {
   TableHead,
   TableRow,
   TableSortLabel,
-  Tooltip,
 } from '@mui/material';
 import { Inventory } from '@/types';
 import { formatMoney } from '@/lib/formatMoney';
@@ -39,18 +39,9 @@ interface Props {
   onAdjustFactor: (inv: Inventory) => void;
 }
 
-/** Stock of one batch. A click opens the factor dialog. */
-function BatchStockChip({ qty, onClick }: { qty: number; onClick: () => void }) {
-  return (
-    <Chip
-      label={String(qty)}
-      size="small"
-      variant="outlined"
-      onClick={onClick}
-      data-testid="batch-stock"
-      sx={{ cursor: 'pointer' }}
-    />
-  );
+/** Stock of one batch. */
+function BatchStockChip({ qty }: { qty: number }) {
+  return <Chip label={String(qty)} size="small" variant="outlined" data-testid="batch-stock" />;
 }
 
 /** Total stock of the product. The color shows low stock and out of stock. */
@@ -84,6 +75,7 @@ const columns: { id: SortField | null; label: string; align?: 'right' | 'center'
   { id: null, label: '商品库存', align: 'center' },
   { id: 'priceJpy', label: '日元单价', align: 'right' },
   { id: 'priceCny', label: '人民币单价', align: 'right' },
+  { id: null, label: '操作', align: 'center' },
 ];
 
 export default function InventoryTable({
@@ -144,11 +136,7 @@ export default function InventoryTable({
                 </TableCell>
                 <TableCell align="right">{inv.purchaseQuantity}</TableCell>
                 <TableCell align="center">
-                  <Tooltip title="调整换算">
-                    <span>
-                      <BatchStockChip qty={inv.stockQuantity} onClick={() => onAdjustFactor(inv)} />
-                    </span>
-                  </Tooltip>
+                  <BatchStockChip qty={inv.stockQuantity} />
                 </TableCell>
                 <TableCell align="center">
                   <ProductStockChip total={productStock.get(inv.productId) ?? inv.stockQuantity} />
@@ -156,6 +144,16 @@ export default function InventoryTable({
                 <TableCell align="right">{formatMoney(inv.priceJpy, 'JPY')}</TableCell>
                 <TableCell align="right">
                   {inv.priceCny != null ? formatMoney(inv.priceCny, 'CNY') : '—'}
+                </TableCell>
+                <TableCell align="center">
+                  <Button
+                    size="small"
+                    aria-label={`调整换算 ${inv.productName}`}
+                    onClick={() => onAdjustFactor(inv)}
+                    sx={{ whiteSpace: 'nowrap' }}
+                  >
+                    调整换算
+                  </Button>
                 </TableCell>
               </TableRow>
             ))

@@ -70,7 +70,7 @@ export default function ProductsCardList({ products, loading, onEdit, onDelete }
               size="small"
               color="primary"
               onClick={() => onEdit(product)}
-              aria-label="编辑"
+              aria-label={`编辑 ${product.name}`}
             >
               <EditIcon />
             </IconButton>
@@ -78,7 +78,7 @@ export default function ProductsCardList({ products, loading, onEdit, onDelete }
               size="small"
               color="error"
               onClick={() => onDelete(product)}
-              aria-label="删除"
+              aria-label={`删除 ${product.name}`}
             >
               <DeleteIcon />
             </IconButton>

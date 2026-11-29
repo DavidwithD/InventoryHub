@@ -245,11 +245,11 @@ For comprehensive English documentation, see the [docs/](docs/) folder:
 
 ---
 
-### 7. 进货渠道页
+### 7. 供应商页
 
 **功能**:
 
-- 管理进货渠道信息
+- 管理供应商信息
 
 **交互**:
 
@@ -258,8 +258,8 @@ For comprehensive English documentation, see the [docs/](docs/) folder:
 
 **业务规则**:
 
-- 删除渠道前需检查是否有关联的进货记录
-- 渠道名唯一
+- 删除供应商前需检查是否有关联的进货记录
+- 供应商名唯一
 
 ---
 
@@ -277,7 +277,7 @@ For comprehensive English documentation, see the [docs/](docs/) folder:
 - 在库列表
 - 商品列表
 - 分类编辑
-- 进货渠道
+- 供应商
 
 #### 数据统计面板
 
@@ -533,7 +533,7 @@ ALTER TABLE order_details ADD CONSTRAINT chk_detail_quantity CHECK (数量 > 0);
 ### Phase 1: 基础数据管理
 
 - ✅ 商品分类 CRUD
-- ✅ 进货渠道 CRUD
+- ✅ 供应商 CRUD
 - ✅ 商品 CRUD
 
 ### Phase 2: 进货和库存

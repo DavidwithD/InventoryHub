@@ -22,13 +22,14 @@ import {
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useSuppliers } from '../../suppliers/hooks/useSuppliers';
-import { useCategories } from '../../categories/hooks/useCategories';
+import { useCategories } from '@/lib/hooks/useCategories';
 import { useProducts } from '../../products/hooks/useProducts';
 import ExtractedResultTable from '../components/ExtractedResultTable';
 import { RegisterInventoryPayload } from '../components/ExtractedResultRow';
 import { PreviewRow, Product } from '@/types';
 import { useInventory } from '../hooks/useInventory';
 import { fetchExchangeRate } from '@/lib/exchangeRate';
+import { useImportSupplierStore } from '@/lib/stores/importSupplierStore';
 import { fetchPinduoduoOrders, buildNextFetchCommand } from './pinduoduoService';
 import { fetchTaobaoOrders, buildNextTaobaoFetchCommand, detectPlatform } from './taobaoService';
 import FetchCommandGuide, {
@@ -53,6 +54,7 @@ export default function InventoryImportPage() {
   const { suppliers, loading: supplierLoading, loadSuppliers } = useSuppliers();
 
   const [supplierId, setSupplierId] = useState('');
+  const setLastSupplierId = useImportSupplierStore((s) => s.setLastSupplierId);
   const [fetchCommand, setFetchCommand] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -220,8 +222,16 @@ export default function InventoryImportPage() {
     });
   }, [loadSuppliers, loadCategories, loadProducts, loadAllInventories]);
 
+  // Select the supplier from the last visit. Wait for the list, so the Select never holds an id it has no option for.
+  useEffect(() => {
+    if (supplierId || suppliers.length === 0) return;
+    const lastId = useImportSupplierStore.getState().lastSupplierId;
+    if (suppliers.some((s) => String(s.id) === lastId)) setSupplierId(lastId);
+  }, [suppliers, supplierId]);
+
   const handleSupplierChange = (event: SelectChangeEvent<string>) => {
     setSupplierId(event.target.value);
+    setLastSupplierId(event.target.value);
   };
 
   const parseCommand = async (command: string, errorHint = '') => {

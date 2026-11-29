@@ -61,10 +61,10 @@ export default function ProductsTable({ products, loading, onEdit, onDelete }: P
                 <TableCell>{new Date(product.createdAt).toLocaleString('zh-CN')}</TableCell>
                 <TableCell>{new Date(product.updatedAt).toLocaleString('zh-CN')}</TableCell>
                 <TableCell align="right">
-                  <IconButton size="small" color="primary" onClick={() => onEdit(product)}>
+                  <IconButton size="small" color="primary" aria-label={`编辑 ${product.name}`} onClick={() => onEdit(product)}>
                     <EditIcon />
                   </IconButton>
-                  <IconButton size="small" color="error" onClick={() => onDelete(product)}>
+                  <IconButton size="small" color="error" aria-label={`删除 ${product.name}`} onClick={() => onDelete(product)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
